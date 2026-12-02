@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, ViewportScroller } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -19,6 +19,8 @@ import {
   GITHUB,
   Lang,
   PERSON,
+  PERSON_SLUG,
+  personPath,
   PHONE,
   PHONE_HREF,
   SITE_URL,
@@ -39,6 +41,8 @@ function monthStamp(date = new Date()): string {
 export class Home {
   /** Bound from the route data. */
   readonly lang = input<Lang>('fi');
+  /** Slug from the route data when opened through a person deep link. */
+  readonly person = input<string>();
 
   protected readonly t = computed(() => CONTENT[this.lang()]);
   protected readonly fi = CONTENT.fi;
@@ -50,22 +54,58 @@ export class Home {
   protected readonly github = GITHUB;
   protected readonly businessId = BUSINESS_ID;
   protected readonly company = COMPANY;
-  protected readonly person = PERSON;
+  protected readonly personName = PERSON;
+  protected readonly personSlug = PERSON_SLUG;
+  /** Deep link to the person card in the current language, plus both language versions. */
+  protected readonly personHref = computed(() => personPath(this.t()));
+  protected readonly fiHref = computed(() => (this.person() ? personPath(this.fi) : this.fi.path));
+  protected readonly enHref = computed(() => (this.person() ? personPath(this.en) : this.en.path));
+  protected readonly linkCopied = signal(false);
   /** The page is prerendered at build time, so the month and year are refreshed in the browser. */
   protected readonly month = signal(monthStamp());
   protected readonly year = signal(new Date().getFullYear());
   protected readonly cvOpen = signal(false);
+  private copiedTimer?: ReturnType<typeof setTimeout>;
 
   private readonly document = inject(DOCUMENT);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly scroller = inject(ViewportScroller);
 
   constructor() {
     effect(() => this.applyHead());
+    // A person deep link opens the CV, also in the prerendered HTML.
+    effect(() => {
+      if (this.person()) {
+        this.cvOpen.set(true);
+      }
+    });
     afterNextRender(() => {
       this.month.set(monthStamp());
       this.year.set(new Date().getFullYear());
+      const slug = this.person();
+      if (slug) {
+        // Wait for the router's own scroll to the top before scrolling to the card.
+        setTimeout(() => this.scroller.scrollToAnchor(slug));
+      }
     });
+  }
+
+  /** Copies the deep link to the clipboard; without clipboard access the link just opens. */
+  protected copyPersonLink(event: MouseEvent): void {
+    const clipboard = this.document.defaultView?.navigator.clipboard;
+    if (!clipboard || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    clipboard.writeText(SITE_URL + this.personHref()).then(
+      () => {
+        this.linkCopied.set(true);
+        clearTimeout(this.copiedTimer);
+        this.copiedTimer = setTimeout(() => this.linkCopied.set(false), 2000);
+      },
+      () => this.document.defaultView?.location.assign(this.personHref()),
+    );
   }
 
   protected toggleCv(): void {
@@ -75,7 +115,7 @@ export class Home {
   private applyHead(): void {
     const t = this.t();
     const doc = this.document;
-    const url = SITE_URL + (t.path === '/' ? '/' : t.path);
+    const url = SITE_URL + (this.person() ? personPath(t) : t.path === '/' ? '/' : t.path);
 
     doc.documentElement.lang = t.lang;
     this.title.setTitle(t.meta.title);

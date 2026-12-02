@@ -71,6 +71,9 @@ export interface Content {
   personLangs: string;
   photoAlt: string;
   githubLabel: string;
+  /** Label of the button that copies the link to the person card with the CV open. */
+  personLinkLabel: string;
+  personLinkCopied: string;
   showCv: string;
   hideCv: string;
   experienceTitle: string;
@@ -90,6 +93,8 @@ export interface Content {
 
 export const COMPANY = 'Hurlumhei Oy';
 export const PERSON = 'Jarkko Peltola';
+/** Path segment of the person's deep link, e.g. /people/jarkkopeltola. */
+export const PERSON_SLUG = 'jarkkopeltola';
 export const EMAIL = 'jarkko.peltola@hurlumhei.xyz';
 export const PHONE = '+358 44 223 1235';
 export const PHONE_HREF = 'tel:+358442231235';
@@ -199,6 +204,8 @@ const fi: Content = {
   personLangs: 'Suomi, englanti',
   photoAlt: 'Jarkko Peltola',
   githubLabel: 'GitHub-profiili (rankkis)',
+  personLinkLabel: 'Kopioi linkki CV:hen',
+  personLinkCopied: 'Linkki kopioitu',
   showCv: 'Näytä CV',
   hideCv: 'Piilota CV',
   experienceTitle: 'Kokemus',
@@ -231,14 +238,21 @@ const fi: Content = {
       desc: 'Laskutusalustan suunnittelu ja toteutus pienessä ketterässä tiimissä.',
     },
     {
-      when: '05/2007 – 05/2012',
-      role: 'Analyytikko, kehityspäällikkö',
+      when: '10/2011 – 05/2012',
+      role: 'Kehityspäällikkö',
       org: 'OP-Pohjola-ryhmä',
       logo: LOGOS.op,
-      desc: 'SAP/HR-pohjaisen henkilöstöjärjestelmän määrittely, testaus ja koulutus, lopuksi järjestelmän tuoteomistajana.',
+      desc: 'SAP/HR-pohjaisen henkilöstöjärjestelmän tuoteomistaja.',
     },
     {
-      when: '2010',
+      when: '05/2007 – 10/2011',
+      role: 'SAP/HR Analyytikko',
+      org: 'OP-Pohjola-ryhmä',
+      logo: LOGOS.op,
+      desc: 'Henkilöstöjärjestelmän määrittely, testaus ja koulutus.',
+    },
+    {
+      when: '2006 – 2010',
       role: 'Ohjelmistotekniikan insinööri (AMK)',
       org: 'Metropolia AMK',
       logo: LOGOS.metropolia,
@@ -354,6 +368,8 @@ const en: Content = {
   personLangs: 'Finnish, English',
   photoAlt: 'Jarkko Peltola',
   githubLabel: 'GitHub profile (rankkis)',
+  personLinkLabel: 'Copy link to CV',
+  personLinkCopied: 'Link copied',
   showCv: 'Show CV',
   hideCv: 'Hide CV',
   experienceTitle: 'Experience',
@@ -386,14 +402,21 @@ const en: Content = {
       desc: 'Designed and built a billing platform in a small agile team.',
     },
     {
-      when: '05/2007 – 05/2012',
-      role: 'Analyst, Development Manager',
+      when: '10/2011 – 05/2012',
+      role: 'Development Manager',
       org: 'OP-Pohjola Group',
       logo: LOGOS.op,
-      desc: 'Specified, tested and trained users on an SAP/HR-based HR system, finally as its product owner.',
+      desc: 'Product owner of an SAP/HR-based HR system.',
     },
     {
-      when: '2010',
+      when: '05/2007 – 10/2011',
+      role: 'SAP/HR Analyst',
+      org: 'OP-Pohjola Group',
+      logo: LOGOS.op,
+      desc: 'Specification, testing and user training for the HR system.',
+    },
+    {
+      when: '2006 – 2010',
       role: 'Bachelor of Engineering, Software Engineering',
       org: 'Metropolia UAS',
       logo: LOGOS.metropolia,
@@ -418,3 +441,8 @@ const en: Content = {
 };
 
 export const CONTENT: Record<Lang, Content> = { fi, en };
+
+/** Deep link to the person card with the CV open, e.g. /people/jarkkopeltola or /en/people/jarkkopeltola. */
+export function personPath(c: Content, slug = PERSON_SLUG): string {
+  return (c.path === '/' ? '' : c.path) + '/people/' + slug;
+}

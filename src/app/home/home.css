@@ -431,10 +431,17 @@
   border-radius: 24px;
   background: var(--surface);
 }
-.person__github {
+.person__links {
   position: absolute;
   top: 20px;
   right: 20px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+.icon-btn.is-done {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .portrait {
   position: relative;
@@ -502,6 +509,12 @@
 @media (max-width: 560px) {
   .person {
     padding: 24px;
+  }
+  .person__links {
+    position: static;
+    width: 100%;
+    justify-content: flex-end;
+    margin-bottom: -24px;
   }
   .person__body {
     flex-basis: 100%;
