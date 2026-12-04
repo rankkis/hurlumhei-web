@@ -393,3 +393,27 @@ a:hover {
     justify-content: flex-end;
   }
 }
+
+/*
+ * Phones: the game photo is wide with a player at each edge, so a full
+ * cover crop would cut both out. Show a wider slice of it above the text.
+ */
+@media (max-width: 720px) {
+  .block--game .bg {
+    --edge: linear-gradient(180deg, transparent 0, #000 48px, #000 60%, transparent 100%);
+    bottom: auto;
+    height: 500px;
+    background-size: auto 100%;
+    background-position: 48% 0;
+    background-repeat: no-repeat;
+  }
+  .block--game .scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(11 14 12 / 0) 0%,
+      rgb(11 14 12 / 0) 45%,
+      rgb(11 14 12 / 0.9) 70%,
+      rgb(11 14 12 / 0.95) 100%
+    );
+  }
+}
