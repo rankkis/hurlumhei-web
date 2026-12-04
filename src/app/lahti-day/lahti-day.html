@@ -1,0 +1,243 @@
+<main>
+  <!-- Hero -->
+  <section class="block block--hero">
+    <div class="bg" [style.background-image]="photo('hero')"></div>
+    <div class="scrim"></div>
+    <header class="wrap topbar">
+      <span class="hosts-text"
+        >hurlumhei<span class="dot">.</span> <span class="x">×</span> Moose Solutions</span
+      >
+      <span class="mono soft">Yksityinen kutsu</span>
+    </header>
+    <div class="wrap content">
+      <p class="mono kicker">TIISTAI · LAHTI · 10 PAIKKAA</p>
+      <h1 class="giant">Lahti<br />Day</h1>
+      <div class="hero__row">
+        <p class="date">16.3.2027</p>
+        <p class="lead">
+          Päivä työn ääressä, illallinen ja Pelicans – HIFK. Hurlumhei ja Moose Solutions kutsuvat
+          sinut tutustumaan Suomen pääkaupunkiin.
+        </p>
+      </div>
+    </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
+  </section>
+
+  <!-- Morning -->
+  <section class="block block--split">
+    <ng-container [ngTemplateOutlet]="prevNav" />
+    <div class="bg" [style.background-image]="photo('morning')"></div>
+    <div class="wrap content">
+      <div class="split__text">
+        <p class="time">09.00</p>
+        <h2 class="title">Työpäivä Malskilla</h2>
+        <p class="lead">Kokoonnumme kokoushuone Mattssoniin.</p>
+        <p class="mono soft">
+          Päijänteenkatu 9, 15140 Lahti ·
+          <a href="https://malski.fi/" target="_blank" rel="noopener">malski.fi</a>
+        </p>
+      </div>
+    </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
+  </section>
+
+  <!-- Lunch -->
+  <section class="block block--split">
+    <ng-container [ngTemplateOutlet]="prevNav" />
+    <div class="bg" [style.background-image]="photo('lunch')"></div>
+    <div class="wrap content">
+      <div class="split__text">
+        <p class="time">11.30</p>
+        <h2 class="title">Lounas</h2>
+        <p class="lead">Paikkana Malskin Bistro.</p>
+      </div>
+    </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
+  </section>
+
+  <!-- End of the official part -->
+  <section class="block block--split">
+    <ng-container [ngTemplateOutlet]="prevNav" />
+    <div class="bg" [style.background-image]="photo('transfer')"></div>
+    <div class="wrap content">
+      <div class="split__text">
+        <p class="time">16.00</p>
+        <h2 class="title">Virallinen osuus päättyy</h2>
+        <p class="lead">Siirtyminen Wemasto Areenalle.</p>
+      </div>
+    </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
+  </section>
+
+  <!-- Dinner -->
+  <section class="block">
+    <ng-container [ngTemplateOutlet]="prevNav" />
+    <div class="bg" [style.background-image]="photo('dinner')"></div>
+    <div class="scrim"></div>
+    <div class="wrap content">
+      <p class="time time--range">17.00–18.30</p>
+      <h2 class="title">Illallinen VIP-loungessa</h2>
+      <p class="lead">Wemasto Areena, Lahti.</p>
+    </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
+  </section>
+
+  <!-- Game -->
+  <section class="block block--game">
+    <ng-container [ngTemplateOutlet]="prevNav" />
+    <div class="bg" [style.background-image]="photo('game')"></div>
+    @if (!photo('game')) {
+      <svg
+        class="rink"
+        aria-hidden="true"
+        viewBox="0 0 1200 600"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <rect
+          x="20"
+          y="20"
+          width="1160"
+          height="560"
+          rx="160"
+          fill="none"
+          stroke="#e8ece9"
+          stroke-width="4"
+        />
+        <line x1="600" y1="20" x2="600" y2="580" stroke="#e8ece9" stroke-width="6" />
+        <line x1="420" y1="20" x2="420" y2="580" stroke="#c8f169" stroke-width="8" />
+        <line x1="780" y1="20" x2="780" y2="580" stroke="#c8f169" stroke-width="8" />
+        <circle cx="600" cy="300" r="90" fill="none" stroke="#e8ece9" stroke-width="4" />
+        <circle cx="230" cy="160" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+        <circle cx="230" cy="440" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+        <circle cx="970" cy="160" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+        <circle cx="970" cy="440" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+      </svg>
+    }
+    <div class="scrim"></div>
+    <div class="wrap content">
+      <p class="steps mono">18.30 Ottelu alkaa</p>
+      <h2 class="giant giant--game">Pelicans<br /><span class="accent">vs</span> HIFK</h2>
+      <p class="lead">Liigan runkosarjaottelu Wemasto Areenalla.</p>
+      <p class="mono soft">
+        Wemasto Areena, Lahti ·
+        <a [href]="ticketUrl" target="_blank" rel="noopener">Ottelun tiedot</a>
+      </p>
+    </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
+  </section>
+
+  <!-- Evening -->
+  <section class="block">
+    <ng-container [ngTemplateOutlet]="prevNav" />
+    <div class="bg" [style.background-image]="photo('evening')"></div>
+    <div class="scrim"></div>
+    <div class="wrap content">
+      <p class="mono kicker">Pelin jälkeen</p>
+      <h2 class="giant giant--m">Ravintola Tirra</h2>
+      <p class="lead">Ilta jatkuu kunnes päättyy.</p>
+    </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp" id="rsvp">
+    <ng-container [ngTemplateOutlet]="prevNav" />
+    <div class="wrap rsvp__inner">
+      <div class="rsvp__text">
+        <p class="mono">ILMOITTAUTUMINEN</p>
+        <h2 class="giant giant--rsvp">Vain 10<br />paikkaa.</h2>
+        <p class="lead">
+          Tapahtuma vaatii ilmoittautumisen. Ilmoita osallistumisestasi jommallekummalle meistä
+          <strong>viimeistään 26.2.2027</strong>.
+        </p>
+      </div>
+      <div class="contacts">
+        <div class="contact">
+          <p class="contact__name">Samu Pusila</p>
+          <p>Moose Solutions</p>
+          <ul class="mono contact__links">
+            <li><a href="tel:+358400770099">040 077 0099</a></li>
+            <li class="slack">
+              <svg class="slack__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"
+                />
+              </svg>
+              Slackissa
+            </li>
+          </ul>
+        </div>
+        <div class="contact">
+          <p class="contact__name">Jarkko Peltola</p>
+          <p>Hurlumhei</p>
+          <ul class="mono contact__links">
+            <li>
+              <a [href]="'mailto:' + email">{{ email }}</a>
+            </li>
+            <li><a [href]="phoneHref">044 223 1235</a></li>
+            <li class="slack">
+              <svg class="slack__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"
+                />
+              </svg>
+              Slackissa
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p class="mono soft">Järjestäjät</p>
+  <div class="hosts">
+    <span class="wordmark">hurlumhei<span class="dot">.</span></span>
+    <img
+      class="logo"
+      src="/img/lahti-day/moose-solutions.webp"
+      alt="Moose Solutions"
+      width="457"
+      height="480"
+    />
+  </div>
+</footer>
+
+<ng-template #prevNav>
+  <button class="nav nav--prev" type="button" (click)="step($event, -1)">
+    <span class="nav__circle">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path
+          d="M6 15l6-6 6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+    <span class="mono">Edellinen</span>
+  </button>
+</ng-template>
+
+<ng-template #nextNav>
+  <button class="nav nav--next" type="button" (click)="step($event, 1)">
+    <span class="mono">Seuraava</span>
+    <span class="nav__circle">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path
+          d="M6 9l6 6 6-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+  </button>
+</ng-template>

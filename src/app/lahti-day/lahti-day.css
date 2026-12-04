@@ -1,0 +1,538 @@
+:host {
+  display: block;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.soft {
+  margin: 10px 0 0;
+  color: var(--text-2);
+}
+
+a {
+  color: var(--accent);
+}
+a:hover {
+  color: var(--text);
+}
+
+.accent,
+.dot {
+  color: var(--accent);
+}
+
+.lead {
+  margin: 16px 0 0;
+  max-width: 600px;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+/* Full-bleed photo blocks */
+.block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--surface-2);
+  background-size: cover;
+  background-position: center;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(11 14 12 / 0.35) 0%,
+    rgb(11 14 12 / 0.15) 40%,
+    rgb(11 14 12 / 0.92) 100%
+  );
+}
+
+.content {
+  position: relative;
+  margin-top: auto;
+  padding-bottom: 64px;
+}
+
+.topbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 24px;
+}
+.topbar .soft {
+  margin: 0;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.giant {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(72px, 15vw, 200px);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.giant--game {
+  margin-top: 16px;
+  font-size: clamp(64px, 12vw, 176px);
+}
+.giant--m {
+  font-size: clamp(56px, 10vw, 136px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+.giant--rsvp {
+  margin-top: 8px;
+  font-size: clamp(72px, 13vw, 176px);
+  text-transform: none;
+}
+
+/* Hero */
+.block--hero {
+  min-height: max(100svh, 760px);
+}
+.block--hero .content {
+  padding-bottom: 72px;
+}
+.hosts-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+}
+.x {
+  margin-inline: 4px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.hero__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+.hero__row .lead {
+  max-width: 460px;
+  margin: 0;
+}
+.date {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+/* Program */
+.time {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(80px, 13vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+}
+.time--range {
+  font-size: clamp(64px, 11vw, 168px);
+}
+.title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.block--game {
+  min-height: 900px;
+}
+.rink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+}
+.steps {
+  margin: 0;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* RSVP */
+.rsvp {
+  background: var(--accent);
+  color: var(--bg);
+}
+.rsvp a {
+  color: var(--bg);
+  text-decoration: underline;
+}
+.rsvp__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-block: 96px;
+}
+.rsvp__text {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+.rsvp__text .mono {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+.contacts {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact {
+  border: 2px solid var(--bg);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.contact p {
+  margin: 2px 0 0;
+}
+.contact__name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+}
+.contact__links {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+/* Footer with the host logos */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding-block: 64px 72px;
+}
+.footer .soft {
+  margin: 0;
+  color: var(--faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hosts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 72px;
+  align-items: center;
+  justify-content: center;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+.logo {
+  width: auto;
+  height: 140px;
+}
+
+@media (max-width: 560px) {
+  .block {
+    min-height: 560px;
+  }
+  .block--game {
+    min-height: 720px;
+  }
+}
+
+.slack__icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 2px;
+  vertical-align: -2px;
+}
+
+/* Clear the descenders of the big RSVP heading. */
+.rsvp__text .lead {
+  margin-top: 32px;
+}
+
+/* The game photo is bright and busy, so darken it more behind the text. */
+.block--game .scrim {
+  background: linear-gradient(
+    180deg,
+    rgb(11 14 12 / 0.25) 0%,
+    rgb(11 14 12 / 0.45) 45%,
+    rgb(11 14 12 / 0.95) 100%
+  );
+}
+
+/*
+ * Soft transitions: every photo fades out to the page background at its top
+ * and bottom edge, so one block's photo blends into the next.
+ */
+.block {
+  background: var(--bg);
+}
+.block .bg {
+  --edge: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 160px,
+    #000 calc(100% - 160px),
+    transparent 100%
+  );
+  -webkit-mask-image: var(--edge);
+  mask-image: var(--edge);
+}
+.block--hero .bg {
+  --edge: linear-gradient(180deg, #000 0, #000 calc(100% - 160px), transparent 100%);
+}
+
+/*
+ * Split blocks (09.00, 11.30, 16.00): the photo covers the full width but
+ * fades out diagonally towards the text on the left.
+ */
+.block--split {
+  justify-content: center;
+  min-height: 600px;
+}
+.block--split .bg {
+  --fade: linear-gradient(110deg, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.1) 36%, #000 68%);
+  -webkit-mask-image: var(--fade), var(--edge);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade), var(--edge);
+  mask-composite: intersect;
+}
+.block--split .content {
+  margin-block: auto;
+  padding-block: 72px;
+}
+.split__text {
+  max-width: 560px;
+}
+
+/* On phones the photo sits on top and fades down into the text. */
+@media (max-width: 720px) {
+  .block--split {
+    min-height: 560px;
+  }
+  .block--split .bg {
+    --fade: linear-gradient(180deg, #000 0%, #000 20%, rgb(0 0 0 / 0.1) 60%);
+  }
+  .block--split .content {
+    margin-block: auto 0;
+    padding-block: 0 64px;
+  }
+}
+
+/*
+ * Phones: the opening view fills the screen and the host names live only in
+ * the "Järjestäjät" footer.
+ */
+@media (max-width: 720px) {
+  .block--hero {
+    min-height: 0;
+  }
+  .block--hero .content {
+    margin-top: 72px;
+    padding-bottom: 96px;
+  }
+  .block--hero .giant {
+    font-size: 31vw;
+  }
+  .block--hero .date {
+    font-size: 15vw;
+  }
+  .hosts-text {
+    display: none;
+  }
+  .topbar {
+    justify-content: flex-end;
+  }
+}
+
+/*
+ * Phones: the game photo is wide with a player at each edge, so a full
+ * cover crop would cut both out. Show a wider slice of it above the text.
+ */
+@media (max-width: 720px) {
+  .block--game .bg {
+    --edge: linear-gradient(180deg, transparent 0, #000 48px, #000 60%, transparent 100%);
+    bottom: auto;
+    height: 500px;
+    background-size: auto 100%;
+    background-position: 48% 0;
+    background-repeat: no-repeat;
+  }
+  .block--game .scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(11 14 12 / 0) 0%,
+      rgb(11 14 12 / 0) 45%,
+      rgb(11 14 12 / 0.9) 70%,
+      rgb(11 14 12 / 0.95) 100%
+    );
+  }
+}
+
+/* "Edellinen" / "Seuraava" buttons at the top and bottom of every block. */
+.nav {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.nav .mono {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nav--prev {
+  top: 16px;
+}
+.nav--next {
+  bottom: 16px;
+}
+.nav__circle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(232 236 233 / 0.35);
+  border-radius: 50%;
+  color: var(--accent);
+  transition: background-color 0.2s;
+}
+.nav:hover .nav__circle,
+.nav:focus-visible .nav__circle {
+  background: rgb(232 236 233 / 0.12);
+}
+.nav--next .nav__circle {
+  animation: nav-bounce 1.8s ease-in-out infinite;
+}
+.rsvp {
+  position: relative;
+}
+.rsvp .nav {
+  color: var(--bg);
+}
+.rsvp .nav__circle {
+  border-color: rgb(11 14 12 / 0.5);
+  color: var(--bg);
+}
+@keyframes nav-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav--next .nav__circle {
+    animation: none;
+  }
+}
+
+/*
+ * One block per screen: every block fills the viewport and the page snaps to
+ * it (see html.snap-page in styles.css). RSVP and the hosts footer share the
+ * last stop.
+ */
+.block,
+.block--hero,
+.block--split,
+.block--game {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.rsvp {
+  scroll-snap-align: start;
+}
+@media (max-width: 720px) {
+  .block,
+  .block--hero,
+  .block--split,
+  .block--game {
+    min-height: 100svh;
+  }
+  .block--hero .content {
+    margin-block: auto;
+    padding-bottom: 72px;
+  }
+}
+
+/* Keep the block text clear of the navigation buttons. */
+.block .content {
+  padding-bottom: 120px;
+}
+.block--split .content {
+  padding-block: 120px;
+}
+.rsvp__inner {
+  padding-block: 120px 96px;
+}
+@media (max-width: 720px) {
+  .block .content,
+  .block--hero .content,
+  .block--split .content {
+    padding-bottom: 112px;
+  }
+  .block--split .content {
+    padding-top: 0;
+  }
+}
