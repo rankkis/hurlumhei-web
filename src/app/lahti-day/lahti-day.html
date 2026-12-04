@@ -142,17 +142,24 @@
       </div>
       <div class="contacts">
         <div class="contact">
+          <p class="contact__org mono">MOOSE SOLUTIONS</p>
           <p class="contact__name">Samu Pusila</p>
-          <p>Moose Solutions</p>
         </div>
         <div class="contact">
+          <p class="contact__org mono">HURLUMHEI</p>
           <p class="contact__name">Jarkko Peltola</p>
-          <p>Hurlumhei</p>
-          <p class="mono contact__links">
-            <a [href]="'mailto:' + email">{{ email }}</a>
-            <a [href]="phoneHref">044 223 1235</a>
-            <span>tai Slackissa</span>
-          </p>
+          <a class="contact__row" [href]="'mailto:' + email">
+            <span class="contact__label mono">SÄHKÖPOSTI</span>
+            <span class="contact__value">{{ email }}</span>
+          </a>
+          <a class="contact__row" [href]="phoneHref">
+            <span class="contact__label mono">PUHELIN</span>
+            <span class="contact__value">044 223 1235</span>
+          </a>
+          <div class="contact__row">
+            <span class="contact__label mono">SLACK</span>
+            <span class="contact__value">Jarkko Peltola</span>
+          </div>
         </div>
       </div>
     </div>

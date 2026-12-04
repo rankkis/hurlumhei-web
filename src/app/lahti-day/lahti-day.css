@@ -211,29 +211,63 @@ a:hover {
   letter-spacing: 0.08em;
 }
 .contacts {
-  flex: 1 1 320px;
+  flex: 1 1 400px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 .contact {
-  border: 2px solid var(--bg);
-  border-radius: 16px;
-  padding: 20px 24px;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 28px;
 }
 .contact p {
-  margin: 2px 0 0;
+  margin: 0;
+}
+.contact__org {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
 .contact__name {
+  margin-top: 4px !important;
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.contact__links {
+.contact__name + .contact__row {
+  margin-top: 16px;
+}
+.contact__row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
   gap: 4px 16px;
-  margin-top: 8px !important;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-2);
+}
+.contact__row:last-child {
+  padding-bottom: 0;
+}
+.rsvp a.contact__row {
+  color: var(--text);
+  text-decoration: none;
+}
+.rsvp a.contact__row:hover .contact__value {
+  color: var(--accent);
+}
+.contact__label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+.contact__value {
+  font-size: 17px;
+  overflow-wrap: anywhere;
 }
 
 /* Host logos */
@@ -265,4 +299,9 @@ a:hover {
   .block--game {
     min-height: 720px;
   }
+}
+
+/* Clear the descenders of the big RSVP heading. */
+.rsvp__text .lead {
+  margin-top: 32px;
 }
