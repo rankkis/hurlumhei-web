@@ -125,15 +125,15 @@ a:hover {
 .block--hero .content {
   padding-bottom: 72px;
 }
-.topbar {
-  justify-content: flex-end;
+.hosts-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
 }
-.hero__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px 48px;
+.x {
+  margin-inline: 4px;
+  font-weight: 500;
+  color: var(--text-2);
 }
 .hero__row {
   display: flex;
@@ -246,21 +246,31 @@ a:hover {
   gap: 4px;
 }
 
-/* Host logos */
+/* Footer with the host logos */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding-block: 64px 72px;
+}
+.footer .soft {
+  margin: 0;
+  color: var(--faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 .hosts {
   display: flex;
+  flex-wrap: wrap;
+  gap: 40px 72px;
   align-items: center;
-  gap: 20px;
-}
-.slash {
-  font-family: var(--font-display);
-  font-size: 48px;
-  color: var(--text-2);
+  justify-content: center;
 }
 .wordmark {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 48px;
+  font-size: 40px;
   letter-spacing: -0.02em;
 }
 .logo {
@@ -269,13 +279,6 @@ a:hover {
 }
 
 @media (max-width: 560px) {
-  .wordmark,
-  .slash {
-    font-size: 32px;
-  }
-  .logo {
-    height: 88px;
-  }
   .block {
     min-height: 560px;
   }
