@@ -20,22 +20,12 @@
         </p>
       </div>
     </div>
-    <span class="scroll-cue" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="28" height="28">
-        <path
-          d="M6 9l6 6 6-6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-    </span>
+    <ng-container [ngTemplateOutlet]="nextNav" />
   </section>
 
   <!-- Morning -->
   <section class="block block--split">
+    <ng-container [ngTemplateOutlet]="prevNav" />
     <div class="bg" [style.background-image]="photo('morning')"></div>
     <div class="wrap content">
       <div class="split__text">
@@ -48,10 +38,12 @@
         </p>
       </div>
     </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
   </section>
 
   <!-- Lunch -->
   <section class="block block--split">
+    <ng-container [ngTemplateOutlet]="prevNav" />
     <div class="bg" [style.background-image]="photo('lunch')"></div>
     <div class="wrap content">
       <div class="split__text">
@@ -60,10 +52,12 @@
         <p class="lead">Paikkana Malskin Bistro.</p>
       </div>
     </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
   </section>
 
   <!-- End of the official part -->
   <section class="block block--split">
+    <ng-container [ngTemplateOutlet]="prevNav" />
     <div class="bg" [style.background-image]="photo('transfer')"></div>
     <div class="wrap content">
       <div class="split__text">
@@ -72,10 +66,12 @@
         <p class="lead">Siirtyminen Wemasto Areenalle.</p>
       </div>
     </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
   </section>
 
   <!-- Dinner -->
   <section class="block">
+    <ng-container [ngTemplateOutlet]="prevNav" />
     <div class="bg" [style.background-image]="photo('dinner')"></div>
     <div class="scrim"></div>
     <div class="wrap content">
@@ -83,10 +79,12 @@
       <h2 class="title">Illallinen VIP-loungessa</h2>
       <p class="lead">Wemasto Areena, Lahti.</p>
     </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
   </section>
 
   <!-- Game -->
   <section class="block block--game">
+    <ng-container [ngTemplateOutlet]="prevNav" />
     <div class="bg" [style.background-image]="photo('game')"></div>
     @if (!photo('game')) {
       <svg
@@ -125,10 +123,12 @@
         <a [href]="ticketUrl" target="_blank" rel="noopener">Ottelun tiedot</a>
       </p>
     </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
   </section>
 
   <!-- Evening -->
   <section class="block">
+    <ng-container [ngTemplateOutlet]="prevNav" />
     <div class="bg" [style.background-image]="photo('evening')"></div>
     <div class="scrim"></div>
     <div class="wrap content">
@@ -136,17 +136,19 @@
       <h2 class="giant giant--m">Ravintola Tirra</h2>
       <p class="lead">Ilta jatkuu kunnes päättyy.</p>
     </div>
+    <ng-container [ngTemplateOutlet]="nextNav" />
   </section>
 
   <!-- RSVP -->
   <section class="rsvp" id="rsvp">
+    <ng-container [ngTemplateOutlet]="prevNav" />
     <div class="wrap rsvp__inner">
       <div class="rsvp__text">
         <p class="mono">ILMOITTAUTUMINEN</p>
         <h2 class="giant giant--rsvp">Vain 10<br />paikkaa.</h2>
         <p class="lead">
           Tapahtuma vaatii ilmoittautumisen. Ilmoita osallistumisestasi jommallekummalle meistä
-          viimeistään 26.2.2027.
+          <strong>viimeistään 26.2.2027</strong>.
         </p>
       </div>
       <div class="contacts">
@@ -203,3 +205,39 @@
     />
   </div>
 </footer>
+
+<ng-template #prevNav>
+  <button class="nav nav--prev" type="button" (click)="step($event, -1)">
+    <span class="nav__circle">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path
+          d="M6 15l6-6 6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+    <span class="mono">Edellinen</span>
+  </button>
+</ng-template>
+
+<ng-template #nextNav>
+  <button class="nav nav--next" type="button" (click)="step($event, 1)">
+    <span class="mono">Seuraava</span>
+    <span class="nav__circle">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path
+          d="M6 9l6 6 6-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+  </button>
+</ng-template>

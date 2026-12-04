@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { EMAIL, PHONE_HREF } from '../content';
 
@@ -24,6 +25,7 @@ const PHOTOS = {
   selector: 'app-lahti-day',
   templateUrl: './lahti-day.html',
   styleUrl: './lahti-day.css',
+  imports: [NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LahtiDay {
@@ -38,6 +40,18 @@ export class LahtiDay {
     // Keep the page out of search engines and link previews.
     meta.updateTag({ name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet' });
     meta.updateTag({ name: 'description', content: 'Yksityinen kutsu.' });
+
+    // Snap the scroll to one block at a time, on this page only.
+    const root = inject(DOCUMENT).documentElement;
+    root.classList.add('snap-page');
+    inject(DestroyRef).onDestroy(() => root.classList.remove('snap-page'));
+  }
+
+  /** Scroll to the block before (-1) or after (1) the one holding the clicked button. */
+  protected step(event: Event, direction: -1 | 1): void {
+    const block = (event.currentTarget as HTMLElement).closest('section');
+    const target = direction > 0 ? block?.nextElementSibling : block?.previousElementSibling;
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /** CSS background for a photo block, or nothing for the placeholder. */

@@ -73,3 +73,8 @@ a {
   background: var(--accent);
   color: var(--bg);
 }
+
+/* Lahti Day: one block per screen, snapped (the class is set by that page). */
+html.snap-page {
+  scroll-snap-type: y mandatory;
+}
