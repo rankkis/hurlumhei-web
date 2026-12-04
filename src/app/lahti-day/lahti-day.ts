@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { EMAIL, PHONE, PHONE_HREF } from '../content';
+import { EMAIL, PHONE_HREF } from '../content';
 
 /** Path of the page. It is not linked from anywhere: only people with the URL find it. */
 export const LAHTI_DAY_PATH = 'lahti-day-16-3-2027';
@@ -28,7 +28,6 @@ const PHOTOS = {
 })
 export class LahtiDay {
   protected readonly email = EMAIL;
-  protected readonly phone = PHONE;
   protected readonly phoneHref = PHONE_HREF;
   protected readonly ticketUrl =
     'https://www.lippu.fi/event/pelicans-runkosarja-2026-2027-wemasto-areena-22041243/';
