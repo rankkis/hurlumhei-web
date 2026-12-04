@@ -14,7 +14,7 @@ const PHOTOS = {
   morning: 'malski.webp',
   lunch: 'lunch.webp',
   transfer: 'lahti.webp',
-  dinner: '',
+  dinner: 'dinner.webp',
   game: '',
   evening: '',
 };
