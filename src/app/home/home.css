@@ -364,6 +364,7 @@
   gap: 24px;
 }
 .project {
+  position: relative;
   flex: 1 1 320px;
   min-width: 0;
   display: flex;
@@ -372,6 +373,15 @@
   border-radius: 20px;
   background: var(--surface);
   overflow: hidden;
+  transition: border-color 0.15s;
+}
+.project:hover,
+.project:has(.project__link:focus-visible) {
+  border-color: var(--accent);
+}
+.project:has(.project__link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .project__shot {
   display: block;
@@ -415,7 +425,17 @@
   font-weight: 600;
   align-self: flex-start;
 }
-.project__link:hover {
+.project__link:focus-visible {
+  outline: none;
+}
+/* Stretched link: the whole card opens the project, with one link for screen readers */
+.project__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.project:hover .project__link {
   color: var(--accent);
 }
 
