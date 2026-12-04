@@ -1,7 +1,7 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { EMAIL, PHONE_HREF } from '../content';
+import { EMAIL, PHONE_HREF, SITE_URL } from '../content';
 
 /** Path of the page. It is not linked from anywhere: only people with the URL find it. */
 export const LAHTI_DAY_PATH = 'lahti-day-16-3-2027';
@@ -40,6 +40,30 @@ export class LahtiDay {
     // Keep the page out of search engines and link previews.
     meta.updateTag({ name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet' });
     meta.updateTag({ name: 'description', content: 'Yksityinen kutsu.' });
+
+    // Link preview card for chat apps (Slack, Teams, WhatsApp...) when the URL is pasted.
+    const title = 'Lahti Day 16.3.2027 · Hurlumhei × Moose Solutions';
+    const description =
+      'Yksityinen kutsu: työpäivä Malskilla, illallinen VIP-loungessa ja Pelicans – HIFK. Vain 10 paikkaa.';
+    const image = `${SITE_URL}/img/lahti-day/og.jpg`;
+    for (const [property, content] of [
+      ['og:type', 'website'],
+      ['og:site_name', 'Hurlumhei'],
+      ['og:locale', 'fi_FI'],
+      ['og:url', `${SITE_URL}/${LAHTI_DAY_PATH}/`],
+      ['og:title', title],
+      ['og:description', description],
+      ['og:image', image],
+      ['og:image:width', '1200'],
+      ['og:image:height', '630'],
+      ['og:image:alt', 'Lahti Day 16.3.2027 – Hurlumhei × Moose Solutions'],
+    ]) {
+      meta.updateTag({ property, content });
+    }
+    meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    meta.updateTag({ name: 'twitter:title', content: title });
+    meta.updateTag({ name: 'twitter:description', content: description });
+    meta.updateTag({ name: 'twitter:image', content: image });
 
     // Snap the scroll to one block at a time, on this page only.
     const root = inject(DOCUMENT).documentElement;
