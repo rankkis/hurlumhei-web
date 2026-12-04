@@ -1,0 +1,153 @@
+<main>
+  <!-- Hero -->
+  <section class="block block--hero">
+    <div class="bg" [style.background-image]="photo('hero')"></div>
+    <div class="scrim"></div>
+    <header class="wrap topbar">
+      <span class="hosts"
+        >hurlumhei<span class="dot">.</span> <span class="x">×</span> Moose Solution</span
+      >
+      <span class="mono soft">Yksityinen kutsu</span>
+    </header>
+    <div class="wrap content">
+      <p class="mono kicker">TIISTAI · LAHTI · 10 PAIKKAA</p>
+      <h1 class="giant">Lahti<br />Day</h1>
+      <div class="hero__row">
+        <p class="date">16.3.2027</p>
+        <p class="lead">
+          Päivä työn ääressä, illallinen ja Pelicans – HIFK. Hurlumhei ja Moose Solution kutsuvat
+          yhteisten asiakkaidemme päivään.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Morning -->
+  <section class="block">
+    <div class="bg" [style.background-image]="photo('morning')"></div>
+    <div class="scrim"></div>
+    <div class="wrap content">
+      <p class="time">09.00</p>
+      <h2 class="title">Aamupäivä Malskilla</h2>
+      <p class="lead">Kokoonnumme kokoushuone Mattssoniin. Aamukahvit ja päivän aloitus.</p>
+      <p class="mono soft">
+        Päijänteenkatu 9, 15140 Lahti ·
+        <a href="https://malski.fi/" target="_blank" rel="noopener">malski.fi</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Lunch and afternoon -->
+  <section class="pair">
+    <div class="block block--half">
+      <div class="bg" [style.background-image]="photo('lunch')"></div>
+      <div class="scrim"></div>
+      <div class="content content--half">
+        <p class="time time--s">11.30</p>
+        <h2 class="title">Lounas</h2>
+        <p class="lead">Samalla alueella, kävelymatkan päässä.</p>
+      </div>
+    </div>
+    <div class="block block--half">
+      <div class="bg" [style.background-image]="photo('afternoon')"></div>
+      <div class="scrim"></div>
+      <div class="content content--half">
+        <p class="time time--s">12.30</p>
+        <h2 class="title">Iltapäivä Malskilla</h2>
+        <p class="lead">Päivä jatkuu Mattssonissa klo 16 asti.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section class="block block--game">
+    <div class="bg" [style.background-image]="photo('game')"></div>
+    <svg
+      class="rink"
+      aria-hidden="true"
+      viewBox="0 0 1200 600"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <rect
+        x="20"
+        y="20"
+        width="1160"
+        height="560"
+        rx="160"
+        fill="none"
+        stroke="#e8ece9"
+        stroke-width="4"
+      />
+      <line x1="600" y1="20" x2="600" y2="580" stroke="#e8ece9" stroke-width="6" />
+      <line x1="420" y1="20" x2="420" y2="580" stroke="#c8f169" stroke-width="8" />
+      <line x1="780" y1="20" x2="780" y2="580" stroke="#c8f169" stroke-width="8" />
+      <circle cx="600" cy="300" r="90" fill="none" stroke="#e8ece9" stroke-width="4" />
+      <circle cx="230" cy="160" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+      <circle cx="230" cy="440" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+      <circle cx="970" cy="160" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+      <circle cx="970" cy="440" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+    </svg>
+    <div class="scrim"></div>
+    <div class="wrap content">
+      <ul class="steps mono">
+        <li>16.00 Siirtyminen areenalle</li>
+        <li>17.00 Illallinen</li>
+        <li>18.30 Ottelu</li>
+      </ul>
+      <h2 class="giant giant--game">Pelicans<br /><span class="accent">vs</span> HIFK</h2>
+      <p class="lead">
+        Siirrymme Wemasto Areenalle, syömme illallisen ja katsomme Liigan runkosarjaottelun.
+      </p>
+      <p class="mono soft">
+        Wemasto Areena, Lahti ·
+        <a [href]="ticketUrl" target="_blank" rel="noopener">Ottelun tiedot</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Evening -->
+  <section class="block">
+    <div class="bg" [style.background-image]="photo('evening')"></div>
+    <div class="scrim"></div>
+    <div class="wrap content">
+      <p class="mono kicker">Pelin jälkeen</p>
+      <h2 class="giant giant--m">Ravintola Tirra</h2>
+      <p class="lead">Ilta jatkuu yhdessä.</p>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp" id="rsvp">
+    <div class="wrap rsvp__inner">
+      <div class="rsvp__text">
+        <p class="mono">ILMOITTAUTUMINEN</p>
+        <h2 class="giant giant--rsvp">Vain 10<br />paikkaa.</h2>
+        <p class="lead">
+          Tapahtuma vaatii ilmoittautumisen. Ilmoita osallistumisestasi jommallekummalle meistä.
+        </p>
+      </div>
+      <div class="contacts">
+        <div class="contact">
+          <p class="contact__name">Samu Pusila</p>
+          <p>Moose Solution</p>
+        </div>
+        <div class="contact">
+          <p class="contact__name">Jarkko Peltola</p>
+          <p>Hurlumhei</p>
+          <p class="mono contact__links">
+            <a [href]="'mailto:' + email">{{ email }}</a>
+            <a [href]="phoneHref">{{ phone }}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p class="mono soft">Järjestäjät</p>
+  <div class="logos">
+    <span class="wordmark">hurlumhei<span class="dot">.</span></span>
+    <span class="wordmark">Moose Solution</span>
+  </div>
+</footer>

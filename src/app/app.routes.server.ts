@@ -6,5 +6,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'en', renderMode: RenderMode.Prerender },
   { path: 'people/**', renderMode: RenderMode.Prerender },
   { path: 'en/people/**', renderMode: RenderMode.Prerender },
+  { path: 'lahti-day-16-3-2027', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Client },
 ];
