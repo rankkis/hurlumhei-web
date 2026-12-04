@@ -12,7 +12,7 @@ export const LAHTI_DAY_PATH = 'lahti-day-16-3-2027';
 const PHOTOS = {
   hero: '',
   morning: '',
-  lunch: '',
+  lunch: 'lunch.webp',
   afternoon: '',
   transfer: '',
   dinner: '',
