@@ -336,24 +336,84 @@
           </a>
         </div>
       </div>
-      <dl class="company">
-        <div>
-          <dt>{{ c.companyLabel }}</dt>
-          <dd>{{ company }}</dd>
+      <div class="company">
+        <div class="company__tabs" role="tablist" [attr.aria-label]="c.companyTabsLabel">
+          <button
+            type="button"
+            role="tab"
+            id="company-tab-info"
+            aria-controls="company-panel-info"
+            class="company__tab"
+            [class.is-active]="companyTab() === 'info'"
+            [attr.aria-selected]="companyTab() === 'info'"
+            [attr.tabindex]="companyTab() === 'info' ? 0 : -1"
+            (click)="companyTab.set('info')"
+            (keydown.arrowRight)="switchCompanyTab('einvoice')"
+            (keydown.arrowLeft)="switchCompanyTab('einvoice')"
+          >
+            {{ c.companyTabInfo }}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="company-tab-einvoice"
+            aria-controls="company-panel-einvoice"
+            class="company__tab"
+            [class.is-active]="companyTab() === 'einvoice'"
+            [attr.aria-selected]="companyTab() === 'einvoice'"
+            [attr.tabindex]="companyTab() === 'einvoice' ? 0 : -1"
+            (click)="companyTab.set('einvoice')"
+            (keydown.arrowRight)="switchCompanyTab('info')"
+            (keydown.arrowLeft)="switchCompanyTab('info')"
+          >
+            {{ c.companyTabEinvoice }}
+          </button>
         </div>
-        <div>
-          <dt>{{ c.businessIdLabel }}</dt>
-          <dd>{{ businessId }}</dd>
-        </div>
-        <div>
-          <dt>{{ c.contactPersonLabel }}</dt>
-          <dd>{{ personName }}</dd>
-        </div>
-        <div>
-          <dt>{{ c.areaLabel }}</dt>
-          <dd>{{ c.areaValue }}</dd>
-        </div>
-      </dl>
+        <dl
+          class="company__panel"
+          role="tabpanel"
+          id="company-panel-info"
+          aria-labelledby="company-tab-info"
+          [hidden]="companyTab() !== 'info'"
+        >
+          <div>
+            <dt>{{ c.companyLabel }}</dt>
+            <dd>{{ company }}</dd>
+          </div>
+          <div>
+            <dt>{{ c.businessIdLabel }}</dt>
+            <dd>{{ businessId }}</dd>
+          </div>
+          <div>
+            <dt>{{ c.contactPersonLabel }}</dt>
+            <dd>{{ personName }}</dd>
+          </div>
+          <div>
+            <dt>{{ c.areaLabel }}</dt>
+            <dd>{{ c.areaValue }}</dd>
+          </div>
+        </dl>
+        <dl
+          class="company__panel"
+          role="tabpanel"
+          id="company-panel-einvoice"
+          aria-labelledby="company-tab-einvoice"
+          [hidden]="companyTab() !== 'einvoice'"
+        >
+          <div>
+            <dt>{{ c.einvoiceAddressLabel }}</dt>
+            <dd>{{ einvoice.address }}</dd>
+          </div>
+          <div>
+            <dt>{{ c.einvoiceOperatorLabel }}</dt>
+            <dd>{{ einvoice.operator }}</dd>
+          </div>
+          <div>
+            <dt>{{ c.einvoiceOperatorIdLabel }}</dt>
+            <dd>{{ einvoice.operatorId }}</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 </main>

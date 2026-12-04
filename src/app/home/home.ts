@@ -15,6 +15,7 @@ import {
   BUSINESS_ID,
   COMPANY,
   CONTENT,
+  EINVOICE,
   EMAIL,
   GITHUB,
   Lang,
@@ -54,12 +55,21 @@ export class Home {
   protected readonly github = GITHUB;
   protected readonly businessId = BUSINESS_ID;
   protected readonly company = COMPANY;
+  protected readonly einvoice = EINVOICE;
+  /** Which tab of the company card is showing. */
+  protected readonly companyTab = signal<'info' | 'einvoice'>('info');
   protected readonly personName = PERSON;
   protected readonly personSlug = PERSON_SLUG;
   /** Deep link to the person card in the current language, plus both language versions. */
   protected readonly personHref = computed(() => personPath(this.t()));
   protected readonly fiHref = computed(() => (this.person() ? personPath(this.fi) : this.fi.path));
   protected readonly enHref = computed(() => (this.person() ? personPath(this.en) : this.en.path));
+
+  /** Arrow-key navigation between the company card tabs. */
+  protected switchCompanyTab(tab: 'info' | 'einvoice'): void {
+    this.companyTab.set(tab);
+    this.document.getElementById('company-tab-' + tab)?.focus();
+  }
   protected readonly linkCopied = signal(false);
   /** The page is prerendered at build time, so the month and year are refreshed in the browser. */
   protected readonly month = signal(monthStamp());
