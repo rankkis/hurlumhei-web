@@ -601,3 +601,15 @@ a:hover {
     padding-bottom: calc(96px + var(--bar));
   }
 }
+
+/*
+ * Phones: Safari's bottom bar (iOS 26) floats over a strip at the very bottom
+ * that the page is not told about, and whatever comes next shows through it.
+ * A dark gap between blocks fills that strip, so the next block never peeks
+ * in. Each block still snaps to the top of the screen.
+ */
+@media (max-width: 720px) {
+  main > section + section {
+    margin-top: 120px;
+  }
+}
