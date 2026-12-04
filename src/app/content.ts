@@ -145,7 +145,7 @@ const fi: Content = {
   heroTitleA: ['Modernia', 'ohjelmistokehitystä'],
   heroTitleB: '– jotta sinun ei tarvitse.',
   heroLead:
-    'Hurlumhei Oy on senior-ohjelmistokonsultti Jarkko Peltolan yritys. Rakennamme web-sovelluksia, autamme arkkitehtuurissa ja tuomme tekoälyagentit osaksi ohjelmistokehitystä.',
+    'Rakennamme web-sovelluksia, autamme arkkitehtuurissa ja tuomme tekoälyagentit osaksi ohjelmistokehitystä.',
   ctaContact: 'Ota yhteyttä',
   ctaCv: 'Katso CV',
   statusValue: '100% varattu',
@@ -319,7 +319,7 @@ const en: Content = {
   heroTitleA: ['Modern software', 'development'],
   heroTitleB: "– so you don't have to.",
   heroLead:
-    'Hurlumhei Oy is the company of senior software consultant Jarkko Peltola. We build web applications, help with architecture and bring AI agents into software development.',
+    'We build web applications, help with architecture and bring AI agents into software development.',
   ctaContact: 'Get in touch',
   ctaCv: 'View CV',
   statusValue: '100% booked',
