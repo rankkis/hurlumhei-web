@@ -573,3 +573,31 @@ a:hover {
     font-size: 17px;
   }
 }
+
+/*
+ * Phones: Safari's bottom bar is see-through and floats over the page, so a
+ * block sized to the visible area (dvh) lets the next block show behind it.
+ * Blocks fill the full screen (lvh) instead, and the bottom button and text
+ * keep clear of the bar by the bar's height (lvh - dvh, 0 when it is hidden).
+ */
+@media (max-width: 720px) {
+  :host {
+    --bar: calc(100lvh - 100dvh);
+  }
+  .block,
+  .block--hero,
+  .block--split,
+  .block--game {
+    min-height: 100lvh;
+  }
+  .nav--next {
+    bottom: calc(16px + var(--bar));
+  }
+  .block .content,
+  .block--split .content {
+    padding-bottom: calc(112px + var(--bar));
+  }
+  .block--hero .content {
+    padding-bottom: calc(96px + var(--bar));
+  }
+}
