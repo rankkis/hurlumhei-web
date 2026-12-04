@@ -125,6 +125,16 @@ a:hover {
 .block--hero .content {
   padding-bottom: 72px;
 }
+.topbar {
+  justify-content: flex-end;
+}
+.hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
+}
 .hero__row {
   display: flex;
   flex-wrap: wrap;
@@ -244,21 +254,28 @@ a:hover {
 }
 .slash {
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 48px;
   color: var(--text-2);
 }
 .wordmark {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 32px;
+  font-size: 48px;
   letter-spacing: -0.02em;
 }
 .logo {
   width: auto;
-  height: 72px;
+  height: 140px;
 }
 
 @media (max-width: 560px) {
+  .wordmark,
+  .slash {
+    font-size: 32px;
+  }
+  .logo {
+    height: 88px;
+  }
   .block {
     min-height: 560px;
   }
