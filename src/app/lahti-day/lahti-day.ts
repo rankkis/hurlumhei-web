@@ -18,7 +18,7 @@ const PHOTOS = {
   evening: '',
 };
 
-/** Private invitation and program for Lahti Day 16.3.2027, hosted with Moose Solution. */
+/** Private invitation and program for Lahti Day 16.3.2027, hosted with Moose Solutions. */
 @Component({
   selector: 'app-lahti-day',
   templateUrl: './lahti-day.html',
@@ -33,7 +33,7 @@ export class LahtiDay {
     'https://www.lippu.fi/event/pelicans-runkosarja-2026-2027-wemasto-areena-22041243/';
 
   constructor() {
-    inject(Title).setTitle('Lahti Day 16.3.2027 · Hurlumhei × Moose Solution');
+    inject(Title).setTitle('Lahti Day 16.3.2027 · Hurlumhei × Moose Solutions');
     const meta = inject(Meta);
     // Keep the page out of search engines and link previews.
     meta.updateTag({ name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet' });
