@@ -199,7 +199,7 @@ const fi: Content = {
   peopleTitle: 'Ihmiset',
   personRole: 'Perustaja · ohjelmistokonsultti',
   personLead:
-    'Takana lähes 20 vuotta finanssialan liiketoimintakriittisten järjestelmien kehitystä pääkaupunkiseudulla. Sivussa rakennan omia projekteja, koska koodaaminen on edelleen hauskaa.',
+    'Takana lähes 20 vuotta finanssialan liiketoimintakriittisten järjestelmien kehitystä pääkaupunkiseudulla. Sivussa rakennan omia projekteja, koska koodaaminen on edelleen hauskaa ;)',
   personArea: 'Pääkaupunkiseutu · Lahti',
   personLangs: 'Suomi, englanti',
   photoAlt: 'Jarkko Peltola',
