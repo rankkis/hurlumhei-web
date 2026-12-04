@@ -14,6 +14,8 @@ const PHOTOS = {
   morning: '',
   lunch: '',
   afternoon: '',
+  transfer: '',
+  dinner: '',
   game: '',
   evening: '',
 };

@@ -59,6 +59,28 @@
     </div>
   </section>
 
+  <!-- End of the official part -->
+  <section class="block">
+    <div class="bg" [style.background-image]="photo('transfer')"></div>
+    <div class="scrim"></div>
+    <div class="wrap content">
+      <p class="time">16.00</p>
+      <h2 class="title">Virallinen osuus päättyy</h2>
+      <p class="lead">Siirtyminen Wemasto Areenalle.</p>
+    </div>
+  </section>
+
+  <!-- Dinner -->
+  <section class="block">
+    <div class="bg" [style.background-image]="photo('dinner')"></div>
+    <div class="scrim"></div>
+    <div class="wrap content">
+      <p class="time time--range">17.00–18.30</p>
+      <h2 class="title">Illallinen VIP-loungessa</h2>
+      <p class="lead">Wemasto Areena, Lahti.</p>
+    </div>
+  </section>
+
   <!-- Game -->
   <section class="block block--game">
     <div class="bg" [style.background-image]="photo('game')"></div>
@@ -89,15 +111,9 @@
     </svg>
     <div class="scrim"></div>
     <div class="wrap content">
-      <ul class="steps mono">
-        <li>16.00 Siirtyminen areenalle</li>
-        <li>17.00–18.30 Illallinen</li>
-        <li>18.30 Ottelu</li>
-      </ul>
+      <p class="steps mono">18.30 Ottelu alkaa</p>
       <h2 class="giant giant--game">Pelicans<br /><span class="accent">vs</span> HIFK</h2>
-      <p class="lead">
-        Siirrymme Wemasto Areenalle, syömme illallisen ja katsomme Liigan runkosarjaottelun.
-      </p>
+      <p class="lead">Liigan runkosarjaottelu Wemasto Areenalla.</p>
       <p class="mono soft">
         Wemasto Areena, Lahti ·
         <a [href]="ticketUrl" target="_blank" rel="noopener">Ottelun tiedot</a>
