@@ -16,7 +16,7 @@ const PHOTOS = {
   transfer: 'lahti.webp',
   dinner: 'dinner.webp',
   game: '',
-  evening: '',
+  evening: 'tirra.webp',
 };
 
 /** Private invitation and program for Lahti Day 16.3.2027, hosted with Moose Solutions. */
