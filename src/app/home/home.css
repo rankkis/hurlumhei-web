@@ -637,14 +637,55 @@
 .company {
   flex: 1 1 300px;
   min-width: 0;
-  margin: 0;
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--surface);
+}
+.company__tabs {
+  display: flex;
+  gap: 4px;
+  margin: -8px -8px 22px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.company__tab {
+  flex: 1 1 0;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.company__tab:hover {
+  color: var(--text);
+}
+.company__tab.is-active {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.company__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.company__panel {
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+.company__panel[hidden] {
+  display: none;
 }
 .company dt {
   font-family: var(--font-mono);
@@ -656,6 +697,7 @@
 .company dd {
   margin: 4px 0 0;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* Footer */

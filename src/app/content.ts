@@ -87,6 +87,12 @@ export interface Content {
   contactPersonLabel: string;
   areaLabel: string;
   areaValue: string;
+  companyTabsLabel: string;
+  companyTabInfo: string;
+  companyTabEinvoice: string;
+  einvoiceAddressLabel: string;
+  einvoiceOperatorLabel: string;
+  einvoiceOperatorIdLabel: string;
   country: string;
   footerNote: string;
 }
@@ -100,6 +106,12 @@ export const PHONE = '+358 44 223 1235';
 export const PHONE_HREF = 'tel:+358442231235';
 export const GITHUB = 'https://github.com/rankkis';
 export const BUSINESS_ID = '3287363-1';
+/** E-invoice receiving details, as listed on verkkolaskuosoite.fi. */
+export const EINVOICE = {
+  address: '003732873631',
+  operator: 'Maventa',
+  operatorId: '003721291126',
+} as const;
 export const SITE_URL = 'https://hurlumhei.xyz';
 
 const STACK = ['Angular', 'NestJS', 'SSR'];
@@ -272,6 +284,12 @@ const fi: Content = {
   contactPersonLabel: 'Yhteyshenkilö',
   areaLabel: 'Toiminta-alue',
   areaValue: 'Etelä-Suomi',
+  companyTabsLabel: 'Yritystiedot',
+  companyTabInfo: 'Yritys',
+  companyTabEinvoice: 'Verkkolasku',
+  einvoiceAddressLabel: 'Verkkolaskuosoite',
+  einvoiceOperatorLabel: 'Välittäjä',
+  einvoiceOperatorIdLabel: 'Operaattoritunnus',
   country: 'Suomi',
   footerNote: 'Tehty Suomessa',
 };
@@ -436,6 +454,12 @@ const en: Content = {
   contactPersonLabel: 'Contact person',
   areaLabel: 'Area',
   areaValue: 'Southern Finland',
+  companyTabsLabel: 'Company details',
+  companyTabInfo: 'Company',
+  companyTabEinvoice: 'E-invoicing',
+  einvoiceAddressLabel: 'E-invoice address',
+  einvoiceOperatorLabel: 'Operator',
+  einvoiceOperatorIdLabel: 'Operator ID',
   country: 'Finland',
   footerNote: 'Made in Finland',
 };
