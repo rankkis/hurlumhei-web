@@ -536,3 +536,16 @@ a:hover {
     padding-top: 0;
   }
 }
+
+/* Opening view: the ski jump illustration has a transparent background. */
+.block--hero .bg {
+  background-color: var(--bg);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+}
+@media (max-width: 720px) {
+  .block--hero .bg {
+    background-size: 230% auto;
+    background-position: 80% 100%;
+  }
+}
