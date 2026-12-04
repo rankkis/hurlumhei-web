@@ -117,8 +117,20 @@
 }
 
 @media (max-width: 720px) {
-  .nav__link {
+  .topbar__inner {
+    flex-wrap: nowrap;
+  }
+  .nav__link,
+  .nav__cta {
     display: none;
+  }
+  .lang {
+    padding: 2px;
+    font-size: 12px;
+  }
+  .lang a {
+    min-width: 34px;
+    min-height: 28px;
   }
 }
 
