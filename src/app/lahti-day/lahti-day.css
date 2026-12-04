@@ -298,3 +298,13 @@ a:hover {
 .rsvp__text .lead {
   margin-top: 32px;
 }
+
+/* The game photo is bright and busy, so darken it more behind the text. */
+.block--game .scrim {
+  background: linear-gradient(
+    180deg,
+    rgb(11 14 12 / 0.25) 0%,
+    rgb(11 14 12 / 0.45) 45%,
+    rgb(11 14 12 / 0.95) 100%
+  );
+}

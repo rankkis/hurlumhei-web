@@ -15,7 +15,7 @@ const PHOTOS = {
   lunch: 'lunch.webp',
   transfer: 'lahti.webp',
   dinner: 'dinner.webp',
-  game: '',
+  game: 'game.webp',
   evening: 'tirra.webp',
 };
 

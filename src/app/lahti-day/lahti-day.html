@@ -73,31 +73,33 @@
   <!-- Game -->
   <section class="block block--game">
     <div class="bg" [style.background-image]="photo('game')"></div>
-    <svg
-      class="rink"
-      aria-hidden="true"
-      viewBox="0 0 1200 600"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <rect
-        x="20"
-        y="20"
-        width="1160"
-        height="560"
-        rx="160"
-        fill="none"
-        stroke="#e8ece9"
-        stroke-width="4"
-      />
-      <line x1="600" y1="20" x2="600" y2="580" stroke="#e8ece9" stroke-width="6" />
-      <line x1="420" y1="20" x2="420" y2="580" stroke="#c8f169" stroke-width="8" />
-      <line x1="780" y1="20" x2="780" y2="580" stroke="#c8f169" stroke-width="8" />
-      <circle cx="600" cy="300" r="90" fill="none" stroke="#e8ece9" stroke-width="4" />
-      <circle cx="230" cy="160" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
-      <circle cx="230" cy="440" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
-      <circle cx="970" cy="160" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
-      <circle cx="970" cy="440" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
-    </svg>
+    @if (!photo('game')) {
+      <svg
+        class="rink"
+        aria-hidden="true"
+        viewBox="0 0 1200 600"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <rect
+          x="20"
+          y="20"
+          width="1160"
+          height="560"
+          rx="160"
+          fill="none"
+          stroke="#e8ece9"
+          stroke-width="4"
+        />
+        <line x1="600" y1="20" x2="600" y2="580" stroke="#e8ece9" stroke-width="6" />
+        <line x1="420" y1="20" x2="420" y2="580" stroke="#c8f169" stroke-width="8" />
+        <line x1="780" y1="20" x2="780" y2="580" stroke="#c8f169" stroke-width="8" />
+        <circle cx="600" cy="300" r="90" fill="none" stroke="#e8ece9" stroke-width="4" />
+        <circle cx="230" cy="160" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+        <circle cx="230" cy="440" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+        <circle cx="970" cy="160" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+        <circle cx="970" cy="440" r="70" fill="none" stroke="#e8ece9" stroke-width="3" />
+      </svg>
+    }
     <div class="scrim"></div>
     <div class="wrap content">
       <p class="steps mono">18.30 Ottelu alkaa</p>
