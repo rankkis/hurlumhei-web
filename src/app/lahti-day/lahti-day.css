@@ -613,3 +613,22 @@ a:hover {
     margin-top: 120px;
   }
 }
+
+/*
+ * The RSVP block and the footer are taller than a phone screen. Safari does
+ * not let you scroll inside a snap stop that is taller than the screen, so
+ * give the contacts and the end of the page their own stops.
+ */
+.contacts {
+  scroll-snap-align: start;
+  scroll-margin-top: 24px;
+}
+.footer {
+  scroll-snap-align: end;
+}
+@media (max-width: 720px) {
+  /* Keep the logos clear of Safari's floating bottom bar. */
+  .footer {
+    padding-bottom: 160px;
+  }
+}
