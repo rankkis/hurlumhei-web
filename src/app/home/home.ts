@@ -118,6 +118,16 @@ export class Home {
     );
   }
 
+  /** Opens the CV and scrolls to the person card; modified clicks follow the deep link. */
+  protected openCv(event: MouseEvent): void {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    this.cvOpen.set(true);
+    this.scroller.scrollToAnchor(this.personSlug);
+  }
+
   protected toggleCv(): void {
     this.cvOpen.update((open) => !open);
   }

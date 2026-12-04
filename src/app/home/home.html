@@ -39,6 +39,12 @@
 <main id="main">
   <!-- Hero -->
   <section class="wrap hero">
+    <a class="status" [routerLink]="[]" fragment="contact">
+      <span class="status__dot" aria-hidden="true"></span>
+      <span
+        ><strong>{{ c.statusValue }}</strong> ({{ month() }}) · {{ c.statusCta }}</span
+      >
+    </a>
     <p class="kicker hero__kicker">{{ c.heroKicker }}</p>
     <h1 class="hero__title">
       @for (line of c.heroTitleA; track $index) {
@@ -50,8 +56,8 @@
       <p class="lead hero__lead">{{ c.heroLead }}</p>
       <div class="actions">
         <a class="btn btn--primary" [routerLink]="[]" fragment="contact">{{ c.ctaContact }}</a>
-        <a class="btn btn--ghost" [routerLink]="[]" fragment="services">
-          {{ c.ctaServices }}
+        <a class="btn btn--ghost" [href]="personHref()" (click)="openCv($event)">
+          {{ c.ctaCv }}
           <svg
             aria-hidden="true"
             width="16"
@@ -73,17 +79,7 @@
   <!-- Facts -->
   <section class="facts" [attr.aria-label]="c.factsLabel">
     <dl class="wrap facts__list">
-      @for (f of c.factsBefore; track f.label) {
-        <div class="fact">
-          <dt>{{ f.label }}</dt>
-          <dd>{{ f.value }}</dd>
-        </div>
-      }
-      <div class="fact">
-        <dt>{{ c.statusLabel }} ({{ month() }})</dt>
-        <dd>{{ c.statusValue }}</dd>
-      </div>
-      @for (f of c.factsAfter; track f.label) {
+      @for (f of c.facts; track f.label) {
         <div class="fact">
           <dt>{{ f.label }}</dt>
           <dd>{{ f.value }}</dd>
@@ -226,29 +222,47 @@
             <span aria-hidden="true">·</span>
             <span>{{ c.personLangs }}</span>
           </div>
-          <button
-            type="button"
-            class="btn btn--ghost person__toggle"
-            [class.is-open]="cvOpen()"
-            [attr.aria-expanded]="cvOpen()"
-            aria-controls="cv"
-            (click)="toggleCv()"
-          >
-            {{ cvOpen() ? c.hideCv : c.showCv }}
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+          <div class="person__actions">
+            <a class="btn btn--primary person__download" [href]="c.cvPdf" download>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+              </svg>
+              {{ c.downloadCv }}
+            </a>
+            <button
+              type="button"
+              class="btn btn--ghost person__toggle"
+              [class.is-open]="cvOpen()"
+              [attr.aria-expanded]="cvOpen()"
+              aria-controls="cv"
+              (click)="toggleCv()"
             >
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-          </button>
+              {{ cvOpen() ? c.hideCv : c.showCv }}
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 

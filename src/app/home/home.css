@@ -136,8 +136,38 @@
 
 /* Hero */
 .hero {
-  padding-top: clamp(64px, 10vw, 104px);
+  padding-top: clamp(48px, 9vw, 96px);
   padding-bottom: clamp(56px, 7vw, 72px);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  margin-bottom: 28px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-3);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted);
+  transition: border-color 0.15s;
+}
+.status:hover {
+  border-color: var(--busy);
+}
+.status strong {
+  font-weight: 600;
+  color: var(--text);
+}
+.status__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--busy);
+  box-shadow: 0 0 0 4px rgba(255, 184, 107, 0.15);
 }
 .hero__kicker {
   font-size: 13px;
@@ -224,13 +254,14 @@
   border-bottom: 1px solid var(--line);
 }
 .facts__list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
   margin-block: 0;
 }
 .fact {
-  flex: 1 1 220px;
-  padding: 28px 24px 28px 0;
+  min-width: 0;
+  padding: 28px 0;
 }
 .fact dt {
   font-family: var(--font-mono);
@@ -242,7 +273,8 @@
 .fact dd {
   margin: 6px 0 0;
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -334,8 +366,8 @@
 
 /* Services */
 .services {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -343,9 +375,8 @@
   overflow: hidden;
 }
 .service {
-  flex: 1 1 300px;
   min-width: 0;
-  padding: 36px 32px 40px;
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 2.8vw, 32px) clamp(28px, 3.4vw, 40px);
   background: var(--bg);
 }
 .service__n {
@@ -371,13 +402,12 @@
 
 /* Side projects */
 .projects {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
 }
 .project {
   position: relative;
-  flex: 1 1 320px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -398,7 +428,7 @@
 .project__shot {
   display: block;
   width: 100%;
-  height: 220px;
+  height: clamp(150px, 18vw, 220px);
   object-fit: cover;
   object-position: top left;
   border-bottom: 1px solid var(--line);
@@ -496,7 +526,7 @@
   transform: rotate(-2.5deg);
 }
 .person__body {
-  flex: 1 1 420px;
+  flex: 1 1 320px;
   min-width: 0;
 }
 .person__name {
@@ -522,8 +552,14 @@
   font-size: 13px;
   color: var(--faint);
 }
-.person__toggle {
+.person__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 24px;
+}
+.person__toggle,
+.person__download {
   min-height: 44px;
   padding: 0 20px;
   font-weight: 600;
@@ -542,14 +578,38 @@
   .person {
     padding: 24px;
   }
+  /* Small portrait beside the link buttons, text below */
+  .person {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 24px 16px;
+  }
   .person__links {
     position: static;
-    width: 100%;
-    justify-content: flex-end;
-    margin-bottom: -24px;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+  }
+  .portrait {
+    grid-column: 1;
+    grid-row: 1;
+    width: 112px;
+  }
+  .portrait img {
+    width: 112px;
+    height: 112px;
+    border-radius: 16px;
+  }
+  .portrait__block {
+    inset: 8px -8px -8px 8px;
+    border-radius: 16px;
   }
   .person__body {
-    flex-basis: 100%;
+    grid-column: 1 / -1;
+  }
+  .person__name {
+    font-size: 32px;
   }
 }
 
@@ -745,4 +805,45 @@
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--faint);
+}
+
+/* Tablet: tighter cards so three fit side by side */
+@media (max-width: 1000px) {
+  .project__body {
+    padding: 20px;
+  }
+  .project .h3 {
+    font-size: 22px;
+  }
+  .service__title {
+    font-size: 21px;
+  }
+}
+
+/* Phone: one column, facts 2 × 2, compact side project cards */
+@media (max-width: 699px) {
+  .facts__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+  .fact {
+    padding: 20px 0;
+  }
+  .fact:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .services,
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project__shot,
+  .project .tags {
+    display: none;
+  }
+  .project__body {
+    gap: 8px;
+  }
+  .project__link {
+    padding-top: 0;
+  }
 }

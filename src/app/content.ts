@@ -50,14 +50,13 @@ export interface Content {
   heroTitleB: string;
   heroLead: string;
   ctaContact: string;
-  ctaServices: string;
-  factsLabel: string;
-  /** Label of the monthly status fact; the current MM/YYYY is appended in parentheses. */
-  statusLabel: string;
+  /** Hero button that opens the CV on the person card. */
+  ctaCv: string;
+  /** Hero status badge: value, the current MM/YYYY in parentheses, then a nudge to get in touch. */
   statusValue: string;
-  /** Facts shown before and after the status fact. */
-  factsBefore: Fact[];
-  factsAfter: Fact[];
+  statusCta: string;
+  factsLabel: string;
+  facts: Fact[];
   servicesTitle: string;
   servicesLead: string;
   services: Service[];
@@ -75,6 +74,9 @@ export interface Content {
   personLinkLabel: string;
   personLinkCopied: string;
   showCv: string;
+  downloadCv: string;
+  /** Path of the CV as a PDF, generated with `npm run cv:pdf`. */
+  cvPdf: string;
   hideCv: string;
   experienceTitle: string;
   jobs: Job[];
@@ -143,15 +145,16 @@ const fi: Content = {
   heroTitleA: ['Modernia', 'ohjelmistokehitystä'],
   heroTitleB: '– jotta sinun ei tarvitse.',
   heroLead:
-    'Hurlumhei Oy on suomalainen ohjelmistokonsultointiyritys. Rakennamme web-sovelluksia, autamme arkkitehtuurissa ja tuomme tekoälyagentit osaksi ohjelmistokehitystä.',
+    'Hurlumhei Oy on senior-ohjelmistokonsultti Jarkko Peltolan yritys. Rakennamme web-sovelluksia, autamme arkkitehtuurissa ja tuomme tekoälyagentit osaksi ohjelmistokehitystä.',
   ctaContact: 'Ota yhteyttä',
-  ctaServices: 'Mitä teemme',
-  factsLabel: 'Yritys lyhyesti',
-  statusLabel: 'Tilanne',
+  ctaCv: 'Katso CV',
   statusValue: '100% varattu',
-  factsBefore: [{ label: 'Perustettu', value: '07/2022' }],
-  factsAfter: [
-    { label: 'Sivuprojektit', value: '3 tuotannossa' },
+  statusCta: 'kysy tulevista projekteista',
+  factsLabel: 'Lyhyesti',
+  facts: [
+    { label: 'Kokemus', value: 'Lähes 20 vuotta' },
+    { label: 'Toimiala', value: 'Finanssi ja vakuutus' },
+    { label: 'Ydinosaaminen', value: 'Angular · Java' },
     { label: 'Toiminta-alue', value: 'Etelä-Suomi' },
   ],
   servicesTitle: 'Palvelut',
@@ -219,6 +222,8 @@ const fi: Content = {
   personLinkLabel: 'Kopioi linkki CV:hen',
   personLinkCopied: 'Linkki kopioitu',
   showCv: 'Näytä CV',
+  downloadCv: 'Lataa CV (PDF)',
+  cvPdf: '/cv/jarkko-peltola-cv.pdf',
   hideCv: 'Piilota CV',
   experienceTitle: 'Kokemus',
   jobs: [
@@ -314,15 +319,16 @@ const en: Content = {
   heroTitleA: ['Modern software', 'development'],
   heroTitleB: "– so you don't have to.",
   heroLead:
-    'Hurlumhei Oy is a Finnish software consultancy. We build web applications, help with architecture and bring AI agents into software development.',
+    'Hurlumhei Oy is the company of senior software consultant Jarkko Peltola. We build web applications, help with architecture and bring AI agents into software development.',
   ctaContact: 'Get in touch',
-  ctaServices: 'What we do',
-  factsLabel: 'Company at a glance',
-  statusLabel: 'Status',
+  ctaCv: 'View CV',
   statusValue: '100% booked',
-  factsBefore: [{ label: 'Founded', value: '07/2022' }],
-  factsAfter: [
-    { label: 'Side projects', value: '3 live' },
+  statusCta: 'ask about upcoming projects',
+  factsLabel: 'At a glance',
+  facts: [
+    { label: 'Experience', value: 'Nearly 20 years' },
+    { label: 'Industry', value: 'Finance and insurance' },
+    { label: 'Core skills', value: 'Angular · Java' },
     { label: 'Area', value: 'Southern Finland' },
   ],
   servicesTitle: 'Services',
@@ -389,6 +395,8 @@ const en: Content = {
   personLinkLabel: 'Copy link to CV',
   personLinkCopied: 'Link copied',
   showCv: 'Show CV',
+  downloadCv: 'Download CV (PDF)',
+  cvPdf: '/cv/jarkko-peltola-cv-en.pdf',
   hideCv: 'Hide CV',
   experienceTitle: 'Experience',
   jobs: [
