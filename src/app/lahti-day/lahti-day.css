@@ -374,7 +374,17 @@ a:hover {
  */
 @media (max-width: 720px) {
   .block--hero {
-    min-height: max(100svh, 680px);
+    min-height: 0;
+  }
+  .block--hero .content {
+    margin-top: 72px;
+    padding-bottom: 96px;
+  }
+  .block--hero .giant {
+    font-size: 31vw;
+  }
+  .block--hero .date {
+    font-size: 15vw;
   }
   .hosts-text {
     display: none;
