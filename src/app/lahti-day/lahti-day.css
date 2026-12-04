@@ -524,7 +524,7 @@ a:hover {
   padding-block: 120px;
 }
 .rsvp__inner {
-  padding-block: 120px 96px;
+  padding-block: 96px;
 }
 @media (max-width: 720px) {
   .block .content,
