@@ -308,3 +308,62 @@ a:hover {
     rgb(11 14 12 / 0.95) 100%
   );
 }
+
+/*
+ * Soft transitions: every photo fades out to the page background at its top
+ * and bottom edge, so one block's photo blends into the next.
+ */
+.block {
+  background: var(--bg);
+}
+.block .bg {
+  --edge: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 160px,
+    #000 calc(100% - 160px),
+    transparent 100%
+  );
+  -webkit-mask-image: var(--edge);
+  mask-image: var(--edge);
+}
+.block--hero .bg {
+  --edge: linear-gradient(180deg, #000 0, #000 calc(100% - 160px), transparent 100%);
+}
+
+/*
+ * Split blocks (09.00, 11.30, 16.00): the photo covers the full width but
+ * fades out diagonally towards the text on the left.
+ */
+.block--split {
+  justify-content: center;
+  min-height: 600px;
+}
+.block--split .bg {
+  --fade: linear-gradient(110deg, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.1) 36%, #000 68%);
+  -webkit-mask-image: var(--fade), var(--edge);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade), var(--edge);
+  mask-composite: intersect;
+}
+.block--split .content {
+  margin-block: auto;
+  padding-block: 72px;
+}
+.split__text {
+  max-width: 560px;
+}
+
+/* On phones the photo sits on top and fades down into the text. */
+@media (max-width: 720px) {
+  .block--split {
+    min-height: 560px;
+  }
+  .block--split .bg {
+    --fade: linear-gradient(180deg, #000 0%, #000 20%, rgb(0 0 0 / 0.1) 60%);
+  }
+  .block--split .content {
+    margin-block: auto 0;
+    padding-block: 0 64px;
+  }
+}
