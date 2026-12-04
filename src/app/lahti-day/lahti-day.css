@@ -496,7 +496,7 @@ a:hover {
 .block--hero,
 .block--split,
 .block--game {
-  min-height: 100svh;
+  min-height: 100dvh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -508,7 +508,7 @@ a:hover {
   .block--hero,
   .block--split,
   .block--game {
-    min-height: 100svh;
+    min-height: 100dvh;
   }
   .block--hero .content {
     margin-block: auto;
@@ -547,5 +547,29 @@ a:hover {
   .block--hero .bg {
     background-size: 230% auto;
     background-position: 80% 100%;
+  }
+}
+
+/* Short phone screens (e.g. iPhone mini with Safari's toolbars showing): keep the opening on one screen. */
+@media (max-width: 720px) {
+  .block--hero .content {
+    margin-top: 24px;
+  }
+  .block--hero .giant {
+    font-size: min(31vw, 16dvh);
+  }
+  .block--hero .date {
+    font-size: min(15vw, 8dvh);
+  }
+  .block--hero .hero__row {
+    margin-top: min(28px, 3dvh);
+  }
+}
+@media (max-width: 720px) {
+  .block--hero .content {
+    padding-bottom: 96px;
+  }
+  .block--hero .hero__row .lead {
+    font-size: 17px;
   }
 }
