@@ -10,7 +10,7 @@ export const LAHTI_DAY_PATH = 'lahti-day-16-3-2027';
  * exists: the block then shows a dark placeholder instead.
  */
 const PHOTOS = {
-  hero: '',
+  hero: 'lahti.webp',
   morning: 'malski.webp',
   lunch: 'lunch.webp',
   transfer: '',
