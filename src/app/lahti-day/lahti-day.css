@@ -367,3 +367,19 @@ a:hover {
     padding-block: 0 64px;
   }
 }
+
+/*
+ * Phones: the opening view fills the screen and the host names live only in
+ * the "Järjestäjät" footer.
+ */
+@media (max-width: 720px) {
+  .block--hero {
+    min-height: max(100svh, 680px);
+  }
+  .hosts-text {
+    display: none;
+  }
+  .topbar {
+    justify-content: flex-end;
+  }
+}
