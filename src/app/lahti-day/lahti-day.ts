@@ -44,7 +44,7 @@ export class LahtiDay {
     // Link preview card for chat apps (Slack, Teams, WhatsApp...) when the URL is pasted.
     const title = 'Lahti Day 16.3.2027 · Hurlumhei × Moose Solutions';
     const description =
-      'Yksityinen kutsu: työpäivä Malskilla, illallinen VIP-loungessa ja Pelicans – HIFK. Vain 10 paikkaa.';
+      'Yksityinen kutsu: leipää ja sirkushuveja mastokaupungissa. Vain 10 paikkaa.';
     const image = `${SITE_URL}/img/lahti-day/og.jpg`;
     for (const [property, content] of [
       ['og:type', 'website'],
