@@ -45,7 +45,7 @@ export class LahtiDay {
     const title = 'Lahti Day 16.3.2027 · Hurlumhei × Moose Solutions';
     const description =
       'Yksityinen kutsu: leipää ja sirkushuveja mastokaupungissa. Vain 10 paikkaa.';
-    const image = `${SITE_URL}/img/lahti-day/og.jpg`;
+    const image = `${SITE_URL}/img/lahti-day/og-v2.jpg`;
     for (const [property, content] of [
       ['og:type', 'website'],
       ['og:site_name', 'Hurlumhei'],
