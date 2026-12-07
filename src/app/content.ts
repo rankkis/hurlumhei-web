@@ -153,8 +153,8 @@ const fi: Content = {
   factsLabel: 'Lyhyesti',
   facts: [
     { label: 'Kokemus', value: 'Lähes 20 vuotta' },
-    { label: 'Toimiala', value: 'Finanssi ja vakuutus' },
-    { label: 'Ydinosaaminen', value: 'Angular · Java' },
+    { label: 'Toimiala', value: 'Finanssiala' },
+    { label: 'Ydinosaaminen', value: 'Angular · Java · .NET' },
     { label: 'Toiminta-alue', value: 'Etelä-Suomi' },
   ],
   servicesTitle: 'Palvelut',
@@ -327,8 +327,8 @@ const en: Content = {
   factsLabel: 'At a glance',
   facts: [
     { label: 'Experience', value: 'Nearly 20 years' },
-    { label: 'Industry', value: 'Finance and insurance' },
-    { label: 'Core skills', value: 'Angular · Java' },
+    { label: 'Industry', value: 'Finance' },
+    { label: 'Core skills', value: 'Angular · Java · .NET' },
     { label: 'Area', value: 'Southern Finland' },
   ],
   servicesTitle: 'Services',
